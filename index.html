@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sơ đồ cây – Chương 3: Hợp chất chứa Nitrogen (Peptide, Protein & Enzyme – Hóa 12 KNTT)</title>
+<title>Chương 3: Hợp chất chứa Nitrogen — Sơ đồ cây & Trang nhánh chuyên biệt (Hóa 12 KNTT)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -11,8 +11,7 @@
     font-family: 'Be Vietnam Pro', sans-serif;
     background-color: #f8fafc;
     color: #0f172a;
-    overflow: hidden;
-    user-select: none;
+    margin: 0;
   }
   .mono {
     font-family: 'JetBrains Mono', monospace;
@@ -26,14 +25,8 @@
     transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
   }
   .node-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.14);
-  }
-  .node-selected {
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.35), 0 14px 28px -6px rgba(15, 23, 42, 0.2) !important;
-  }
-  .node-highlight {
-    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.55), 0 10px 20px rgba(245, 158, 11, 0.2) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.18);
   }
   .custom-scroll::-webkit-scrollbar {
     width: 6px;
@@ -51,87 +44,86 @@
   }
 </style>
 </head>
-<body class="h-screen w-screen flex flex-col">
+<body class="min-h-screen flex flex-col">
 
-<!-- TOP TOOLBAR -->
-<header class="h-14 bg-white border-b border-slate-200 px-4 flex items-center justify-between gap-3 z-30 shrink-0 shadow-xs">
-  <div class="flex items-center gap-2.5 min-w-0">
-    <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
-      N
-    </div>
-    <div class="truncate">
-      <h1 class="text-sm md:text-base font-bold text-slate-900 truncate">
-        Chương 3: Hợp chất chứa Nitrogen — Peptide, Protein &amp; Enzyme
-      </h1>
-      <p class="text-[11px] text-slate-500 hidden sm:block">
-        Hóa học 12 (Kết nối tri thức) • Sơ đồ cây tương tác, hình ảnh minh họa &amp; video thí nghiệm
-      </p>
-    </div>
-  </div>
-
-  <!-- Search -->
-  <div class="relative w-44 md:w-64">
-    <input
-      id="searchInput"
-      type="text"
-      placeholder="Tìm khái niệm, thí nghiệm..."
-      class="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-100 border border-slate-200 rounded-lg focus:outline-none focus:bg-white focus:border-indigo-500 transition"
-    />
-    <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-    </svg>
-  </div>
-
-  <!-- Actions -->
-  <div class="flex items-center gap-1.5 shrink-0">
-    <button
-      onclick="openVideoLibrary()"
-      class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition flex items-center gap-1.5 shadow-xs cursor-pointer"
-      title="Xem toàn bộ video thí nghiệm thực tế"
-    >
-      <span>🎬</span>
-      <span class="hidden md:inline">Kho Video Thí Nghiệm</span>
-      <span class="bg-white/20 px-1.5 py-0.2 rounded text-[10px]">6</span>
-    </button>
-
-    <button
-      id="layoutToggleBtn"
-      onclick="toggleOrientation()"
-      class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition flex items-center gap-1 cursor-pointer"
-      title="Đổi hướng cây ngang / dọc"
-    >
-      <span id="layoutIcon">↔</span>
-      <span id="layoutLabel" class="hidden lg:inline">Cây ngang</span>
-    </button>
-
-    <button
-      onclick="expandAll(true)"
-      class="px-2 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition cursor-pointer"
-      title="Mở rộng tất cả nhánh"
-    >Mở hết</button>
-
-    <button
-      onclick="expandAll(false)"
-      class="px-2 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition cursor-pointer"
-      title="Thu gọn các nhánh con"
-    >Thu gọn</button>
-
-    <div class="hidden sm:flex items-center bg-slate-100 border border-slate-200 rounded-lg p-0.5 ml-1">
-      <button onclick="zoomBy(-0.12)" class="w-6 h-6 flex items-center justify-center text-slate-700 hover:bg-white rounded text-xs font-bold cursor-pointer">−</button>
-      <span id="zoomDisplay" class="px-1.5 text-[11px] font-semibold text-slate-600 mono">100%</span>
-      <button onclick="zoomBy(0.12)" class="w-6 h-6 flex items-center justify-center text-slate-700 hover:bg-white rounded text-xs font-bold cursor-pointer">+</button>
+<!-- ================= VIEW 1: SƠ ĐỒ CÂY (MIND MAP VIEW) ================= -->
+<div id="treeView" class="h-screen w-screen flex flex-col overflow-hidden select-none">
+  <!-- TOP TOOLBAR -->
+  <header class="h-14 bg-white border-b border-slate-200 px-4 flex items-center justify-between gap-3 z-30 shrink-0 shadow-2xs">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
+        N
+      </div>
+      <div class="truncate">
+        <h1 class="text-sm md:text-base font-bold text-slate-900 truncate">
+          Chương 3: Hợp chất chứa Nitrogen — Peptide, Protein &amp; Enzyme
+        </h1>
+        <p class="text-[11px] text-slate-500 hidden sm:block">
+          Hóa học 12 (Kết nối tri thức) • Nhấp vào bất kỳ nhánh nào để chuyển sang trang chi tiết riêng biệt
+        </p>
+      </div>
     </div>
 
-    <button
-      onclick="resetView()"
-      class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition cursor-pointer"
-      title="Căn giữa sơ đồ"
-    >Căn giữa</button>
-  </div>
-</header>
+    <!-- Search -->
+    <div class="relative w-44 md:w-64">
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Tìm khái niệm, thí nghiệm..."
+        class="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-100 border border-slate-200 rounded-lg focus:outline-none focus:bg-white focus:border-indigo-500 transition select-text"
+      />
+      <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+    </div>
 
-<!-- MAIN WORKSPACE -->
-<div class="flex-1 flex overflow-hidden relative">
+    <!-- Actions -->
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button
+        onclick="openVideoLibrary()"
+        class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition flex items-center gap-1.5 shadow-2xs cursor-pointer"
+        title="Xem toàn bộ video thí nghiệm thực tế"
+      >
+        <span>🎬</span>
+        <span class="hidden md:inline">Kho Video Thí Nghiệm</span>
+        <span class="bg-white/20 px-1.5 py-0.2 rounded text-[10px]">6</span>
+      </button>
+
+      <button
+        id="layoutToggleBtn"
+        onclick="toggleOrientation()"
+        class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition flex items-center gap-1 cursor-pointer"
+        title="Đổi hướng cây ngang / dọc"
+      >
+        <span id="layoutIcon">↔</span>
+        <span id="layoutLabel" class="hidden lg:inline">Cây ngang</span>
+      </button>
+
+      <button
+        onclick="expandAll(true)"
+        class="px-2 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition cursor-pointer"
+        title="Mở rộng tất cả nhánh"
+      >Mở hết</button>
+
+      <button
+        onclick="expandAll(false)"
+        class="px-2 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition cursor-pointer"
+        title="Thu gọn các nhánh con"
+      >Thu gọn</button>
+
+      <div class="hidden sm:flex items-center bg-slate-100 border border-slate-200 rounded-lg p-0.5 ml-1">
+        <button onclick="zoomBy(-0.12)" class="w-6 h-6 flex items-center justify-center text-slate-700 hover:bg-white rounded text-xs font-bold cursor-pointer">−</button>
+        <span id="zoomDisplay" class="px-1.5 text-[11px] font-semibold text-slate-600 mono">100%</span>
+        <button onclick="zoomBy(0.12)" class="w-6 h-6 flex items-center justify-center text-slate-700 hover:bg-white rounded text-xs font-bold cursor-pointer">+</button>
+      </div>
+
+      <button
+        onclick="resetView()"
+        class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition cursor-pointer"
+        title="Căn giữa sơ đồ"
+      >Căn giữa</button>
+    </div>
+  </header>
 
   <!-- TREE CANVAS -->
   <main
@@ -144,28 +136,58 @@
     </div>
 
     <!-- Floating Legend -->
-    <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur border border-slate-200 rounded-xl px-3.5 py-2.5 shadow-sm text-[11px] flex flex-wrap items-center gap-3 z-20">
+    <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur border border-slate-200 rounded-xl px-4 py-2.5 shadow-sm text-[11px] flex flex-wrap items-center gap-3 z-20">
       <span class="font-semibold text-slate-700">Nhánh chính:</span>
       <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>Peptide</span>
       <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Protein</span>
       <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Enzyme</span>
       <span class="text-slate-300">|</span>
-      <span class="text-slate-500">Kéo nền để di chuyển • Cuộn để phóng to/nhỏ • Nhấp thẻ để xem hình ảnh &amp; video</span>
+      <span class="text-indigo-700 font-medium">Bấm vào thẻ bất kỳ để mở trang mới của nhánh đó • Dùng <b>+ / −</b> để đóng mở nhánh</span>
     </div>
   </main>
-
-  <!-- RIGHT INSPECTOR DRAWER -->
-  <aside
-    id="inspectorPanel"
-    class="w-full sm:w-[430px] lg:w-[470px] bg-white border-l border-slate-200 shadow-xl z-20 flex flex-col shrink-0"
-  >
-    <div id="inspectorContent" class="flex-1 overflow-y-auto custom-scroll p-5 space-y-4"></div>
-  </aside>
-
 </div>
 
-<!-- VIDEO LIBRARY MODAL -->
-<div id="videoModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+<!-- ================= VIEW 2: TRANG CHI TIẾT RIÊNG CHO TỪNG NHÁNH (DEDICATED BRANCH PAGE) ================= -->
+<div id="branchPageView" class="hidden min-h-screen flex-col bg-slate-50">
+  <!-- Branch Top Navigation -->
+  <nav class="sticky top-0 z-30 h-14 bg-white/95 backdrop-blur border-b border-slate-200 px-4 md:px-8 flex items-center justify-between gap-3 shadow-2xs">
+    <div class="flex items-center gap-3 min-w-0">
+      <button
+        onclick="navigateToTree()"
+        class="px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shrink-0"
+      >
+        <span>←</span>
+        <span>Quay lại sơ đồ cây</span>
+      </button>
+      <div id="breadcrumbBar" class="hidden md:flex items-center gap-1.5 text-xs text-slate-500 truncate"></div>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button
+        onclick="openVideoLibrary()"
+        class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition cursor-pointer"
+      >
+        🎬 Kho Video (6)
+      </button>
+      <button
+        id="prevBranchBtn"
+        onclick="stepBranch(-1)"
+        class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold transition cursor-pointer"
+      >‹ Nhánh trước</button>
+      <button
+        id="nextBranchBtn"
+        onclick="stepBranch(1)"
+        class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition cursor-pointer"
+      >Nhánh tiếp ›</button>
+    </div>
+  </nav>
+
+  <!-- Branch Page Body -->
+  <main id="branchPageContent" class="flex-1 w-full max-w-6xl mx-auto px-4 md:px-8 py-6 space-y-6"></main>
+</div>
+
+<!-- ================= VIDEO LIBRARY MODAL ================= -->
+<div id="videoModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-2xs z-50 hidden items-center justify-center p-4">
   <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
     <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
       <div>
@@ -173,7 +195,7 @@
           <span>🎬</span>
           <span>Kho Video Thí Nghiệm — Chương 3 (Peptide, Protein &amp; Enzyme)</span>
         </h2>
-        <p class="text-xs text-slate-500 mt-0.5">Chọn video để xem trực tiếp hoặc bấm "Xem trên cây" để mở đúng nhánh kiến thức</p>
+        <p class="text-xs text-slate-500 mt-0.5">Chọn "Mở trang nhánh" để chuyển sang trang chuyên biệt của nhánh thí nghiệm tương ứng</p>
       </div>
       <button onclick="closeVideoLibrary()" class="w-8 h-8 rounded-lg hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold cursor-pointer">✕</button>
     </div>
@@ -186,200 +208,197 @@
 // ================= VISUAL SVG DIAGRAMS (HÌNH ẢNH MINH HỌA TRỰC QUAN) =================
 const ILLUSTRATIONS = {
   root_nitrogen: `
-    <svg viewBox="0 0 360 135" class="w-full h-32 rounded-lg bg-slate-900 p-2">
-      <rect x="12" y="22" width="96" height="90" rx="10" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
-      <text x="60" y="54" text-anchor="middle" fill="#bfdbfe" font-size="12" font-weight="700">PEPTIDE</text>
-      <text x="60" y="74" text-anchor="middle" fill="#93c5fd" font-size="10">-CO-NH-</text>
-      <text x="60" y="92" text-anchor="middle" fill="#dbeafe" font-size="9">2 – 50 gốc α-aa</text>
+    <svg viewBox="0 0 540 175" class="w-full h-40 rounded-xl bg-slate-900 p-3">
+      <rect x="16" y="24" width="154" height="124" rx="12" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.8"/>
+      <text x="93" y="62" text-anchor="middle" fill="#bfdbfe" font-size="15" font-weight="700">PEPTIDE</text>
+      <text x="93" y="88" text-anchor="middle" fill="#93c5fd" font-size="12">-CO-NH-</text>
+      <text x="93" y="114" text-anchor="middle" fill="#dbeafe" font-size="11">2 – 50 gốc α-amino acid</text>
 
-      <rect x="132" y="22" width="96" height="90" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
-      <text x="180" y="54" text-anchor="middle" fill="#a7f3d0" font-size="12" font-weight="700">PROTEIN</text>
-      <text x="180" y="74" text-anchor="middle" fill="#6ee7b7" font-size="10">Cao phân tử</text>
-      <text x="180" y="92" text-anchor="middle" fill="#d1fae5" font-size="9">Bậc 1 → Bậc 4</text>
+      <rect x="193" y="24" width="154" height="124" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+      <text x="270" y="62" text-anchor="middle" fill="#a7f3d0" font-size="15" font-weight="700">PROTEIN</text>
+      <text x="270" y="88" text-anchor="middle" fill="#6ee7b7" font-size="12">Cao phân tử sinh học</text>
+      <text x="270" y="114" text-anchor="middle" fill="#d1fae5" font-size="11">Cấu trúc bậc 1 → bậc 4</text>
 
-      <rect x="252" y="22" width="96" height="90" rx="10" fill="#78350f" stroke="#fbbf24" stroke-width="1.5"/>
-      <text x="300" y="54" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">ENZYME</text>
-      <text x="300" y="74" text-anchor="middle" fill="#fcd34d" font-size="10">Xúc tác sinh học</text>
-      <text x="300" y="92" text-anchor="middle" fill="#fef3c7" font-size="9">Đặc hiệu cao</text>
+      <rect x="370" y="24" width="154" height="124" rx="12" fill="#78350f" stroke="#fbbf24" stroke-width="1.8"/>
+      <text x="447" y="62" text-anchor="middle" fill="#fde68a" font-size="15" font-weight="700">ENZYME</text>
+      <text x="447" y="88" text-anchor="middle" fill="#fcd34d" font-size="12">Xúc tác sinh học</text>
+      <text x="447" y="114" text-anchor="middle" fill="#fef3c7" font-size="11">Tốc độ &amp; đặc hiệu cao</text>
     </svg>
   `,
   peptide_bond: `
-    <svg viewBox="0 0 360 135" class="w-full h-32 rounded-lg bg-blue-50 border border-blue-200 p-2">
-      <text x="180" y="20" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="700">Liên kết peptide (-CO-NH-) hình thành từ 2 α-amino acid</text>
-      <rect x="14" y="34" width="128" height="46" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
-      <text x="78" y="54" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">H2N-CH(R1)-COOH</text>
-      <text x="78" y="70" text-anchor="middle" fill="#2563eb" font-size="9">Tách nhóm -OH</text>
+    <svg viewBox="0 0 540 175" class="w-full h-40 rounded-xl bg-blue-50 border border-blue-200 p-3">
+      <text x="270" y="24" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="700">Liên kết peptide (-CO-NH-) hình thành từ 2 α-amino acid</text>
+      <rect x="18" y="40" width="196" height="58" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
+      <text x="116" y="65" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">H2N-CH(R1)-COOH</text>
+      <text x="116" y="85" text-anchor="middle" fill="#2563eb" font-size="10.5">Tách nhóm -OH</text>
 
-      <rect x="218" y="34" width="128" height="46" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
-      <text x="282" y="54" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">H-NH-CH(R2)-COOH</text>
-      <text x="282" y="70" text-anchor="middle" fill="#2563eb" font-size="9">Tách nguyên tử -H</text>
+      <rect x="326" y="40" width="196" height="58" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
+      <text x="424" y="65" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">H-NH-CH(R2)-COOH</text>
+      <text x="424" y="85" text-anchor="middle" fill="#2563eb" font-size="10.5">Tách nguyên tử -H</text>
 
-      <path d="M146 57 L212 57" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrowB)"/>
-      <text x="180" y="48" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="700">+ H2O</text>
+      <line x1="220" y1="69" x2="320" y2="69" stroke="#1d4ed8" stroke-width="2.5"/>
+      <polygon points="320,64 326,69 320,74" fill="#1d4ed8"/>
+      <text x="270" y="58" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">+ H2O</text>
 
-      <rect x="42" y="92" width="276" height="32" rx="8" fill="#1d4ed8"/>
-      <text x="180" y="112" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">H2N-CH(R1)–CO–NH–CH(R2)-COOH</text>
+      <rect x="64" y="114" width="412" height="42" rx="10" fill="#1d4ed8"/>
+      <text x="270" y="140" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">H2N-CH(R1)–CO–NH–CH(R2)-COOH</text>
     </svg>
   `,
   peptide_nomen: `
-    <svg viewBox="0 0 360 135" class="w-full h-32 rounded-lg bg-sky-50 border border-sky-200 p-2">
-      <text x="180" y="20" text-anchor="middle" fill="#0c4a6e" font-size="11" font-weight="700">Quy ước mạch Peptide: Đầu N (trái) → Đầu C (phải)</text>
-      <rect x="18" y="36" width="92" height="54" rx="8" fill="#0284c7"/>
-      <text x="64" y="57" text-anchor="middle" fill="#e0f2fe" font-size="9" font-weight="700">ĐẦU N (-NH2)</text>
-      <text x="64" y="75" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">Gly (G)</text>
+    <svg viewBox="0 0 540 175" class="w-full h-40 rounded-xl bg-sky-50 border border-sky-200 p-3">
+      <text x="270" y="24" text-anchor="middle" fill="#0c4a6e" font-size="13" font-weight="700">Quy ước mạch Peptide: Đầu N (trái) → Đầu C (phải)</text>
+      <rect x="24" y="42" width="140" height="72" rx="10" fill="#0284c7"/>
+      <text x="94" y="68" text-anchor="middle" fill="#e0f2fe" font-size="10.5" font-weight="700">ĐẦU N (-NH2)</text>
+      <text x="94" y="94" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">Gly (G)</text>
 
-      <text x="122" y="66" text-anchor="middle" fill="#0284c7" font-size="14" font-weight="700">–</text>
+      <text x="182" y="82" text-anchor="middle" fill="#0284c7" font-size="18" font-weight="700">–</text>
 
-      <rect x="134" y="36" width="92" height="54" rx="8" fill="#0369a1"/>
-      <text x="180" y="57" text-anchor="middle" fill="#e0f2fe" font-size="9" font-weight="700">MẮT XÍCH GIỮA</text>
-      <text x="180" y="75" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">Ala (A)</text>
+      <rect x="200" y="42" width="140" height="72" rx="10" fill="#0369a1"/>
+      <text x="270" y="68" text-anchor="middle" fill="#e0f2fe" font-size="10.5" font-weight="700">MẮT XÍCH GIỮA</text>
+      <text x="270" y="94" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">Ala (A)</text>
 
-      <text x="238" y="66" text-anchor="middle" fill="#0284c7" font-size="14" font-weight="700">–</text>
+      <text x="358" y="82" text-anchor="middle" fill="#0284c7" font-size="18" font-weight="700">–</text>
 
-      <rect x="250" y="36" width="92" height="54" rx="8" fill="#1e40af"/>
-      <text x="296" y="57" text-anchor="middle" fill="#dbeafe" font-size="9" font-weight="700">ĐẦU C (-COOH)</text>
-      <text x="296" y="75" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">Val (V)</text>
+      <rect x="376" y="42" width="140" height="72" rx="10" fill="#1e40af"/>
+      <text x="446" y="68" text-anchor="middle" fill="#dbeafe" font-size="10.5" font-weight="700">ĐẦU C (-COOH)</text>
+      <text x="446" y="94" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">Val (V)</text>
 
-      <text x="180" y="114" text-anchor="middle" fill="#334155" font-size="10">Gly-Ala-Val (3 gốc α-aa ↔ 2 liên kết peptide)</text>
+      <text x="270" y="144" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="600">Gly-Ala-Val (3 gốc α-amino acid ↔ 2 liên kết peptide)</text>
     </svg>
   `,
   peptide_biuret: `
-    <svg viewBox="0 0 360 135" class="w-full h-32 rounded-lg bg-purple-50 border border-purple-200 p-2">
-      <text x="180" y="18" text-anchor="middle" fill="#581c87" font-size="11" font-weight="700">Thí nghiệm phản ứng màu Biuret (từ Tripeptide trở lên)</text>
+    <svg viewBox="0 0 540 175" class="w-full h-40 rounded-xl bg-purple-50 border border-purple-200 p-3">
+      <text x="270" y="22" text-anchor="middle" fill="#581c87" font-size="13" font-weight="700">Thí nghiệm phản ứng màu Biuret (từ Tripeptide trở lên)</text>
 
-      <!-- Tube 1: Dipeptide -->
-      <rect x="48" y="28" width="44" height="74" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
-      <rect x="50" y="58" width="40" height="42" rx="8" fill="#38bdf8" opacity="0.65"/>
-      <text x="70" y="116" text-anchor="middle" fill="#334155" font-size="9" font-weight="600">Dipeptide</text>
-      <text x="70" y="128" text-anchor="middle" fill="#64748b" font-size="8">Xanh nhạt (Không)</text>
+      <rect x="64" y="36" width="60" height="92" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+      <rect x="67" y="76" width="54" height="49" rx="9" fill="#38bdf8" opacity="0.65"/>
+      <text x="94" y="144" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Dipeptide</text>
+      <text x="94" y="159" text-anchor="middle" fill="#64748b" font-size="9.5">Xanh nhạt (Không)</text>
 
-      <text x="115" y="68" text-anchor="middle" fill="#7e22ce" font-size="10" font-weight="700">+ Cu(OH)2 / OH-</text>
+      <text x="172" y="84" text-anchor="middle" fill="#7e22ce" font-size="11.5" font-weight="700">+ Cu(OH)2 / OH-</text>
 
-      <!-- Tube 2: Tripeptide -->
-      <rect x="158" y="28" width="44" height="74" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
-      <rect x="160" y="58" width="40" height="42" rx="8" fill="#9333ea" opacity="0.85"/>
-      <text x="180" y="116" text-anchor="middle" fill="#581c87" font-size="9" font-weight="700">Tripeptide+</text>
-      <text x="180" y="128" text-anchor="middle" fill="#7e22ce" font-size="8">Tím đặc trưng</text>
+      <rect x="220" y="36" width="60" height="92" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+      <rect x="223" y="76" width="54" height="49" rx="9" fill="#9333ea" opacity="0.85"/>
+      <text x="250" y="144" text-anchor="middle" fill="#581c87" font-size="11" font-weight="700">Tripeptide+</text>
+      <text x="250" y="159" text-anchor="middle" fill="#7e22ce" font-size="9.5">Tím đặc trưng</text>
 
-      <!-- Complex note -->
-      <rect x="224" y="34" width="122" height="62" rx="8" fill="#faf5ff" stroke="#c084fc"/>
-      <text x="285" y="52" text-anchor="middle" fill="#6b21a8" font-size="9" font-weight="700">Phức chất màu tím</text>
-      <text x="285" y="68" text-anchor="middle" fill="#3b0764" font-size="8">Cu2+ phối trí với</text>
-      <text x="285" y="82" text-anchor="middle" fill="#3b0764" font-size="8">nhóm -CO-NH-</text>
+      <rect x="316" y="42" width="196" height="84" rx="10" fill="#faf5ff" stroke="#c084fc" stroke-width="1.5"/>
+      <text x="414" y="66" text-anchor="middle" fill="#6b21a8" font-size="12" font-weight="700">Phức chất màu tím</text>
+      <text x="414" y="86" text-anchor="middle" fill="#3b0764" font-size="10.5">Ion Cu2+ phối trí với</text>
+      <text x="414" y="104" text-anchor="middle" fill="#3b0764" font-size="10.5">các nhóm peptide (-CO-NH-)</text>
     </svg>
   `,
   protein_struct: `
-    <svg viewBox="0 0 360 135" class="w-full h-32 rounded-lg bg-emerald-50 border border-emerald-200 p-2">
-      <text x="180" y="18" text-anchor="middle" fill="#065f46" font-size="11" font-weight="700">4 bậc cấu trúc của phân tử Protein</text>
+    <svg viewBox="0 0 540 175" class="w-full h-40 rounded-xl bg-emerald-50 border border-emerald-200 p-3">
+      <text x="270" y="22" text-anchor="middle" fill="#065f46" font-size="13" font-weight="700">4 bậc cấu trúc của phân tử Protein</text>
 
-      <rect x="12" y="30" width="76" height="72" rx="8" fill="#ffffff" stroke="#10b981"/>
-      <text x="50" y="46" text-anchor="middle" fill="#047857" font-size="10" font-weight="700">Bậc 1</text>
-      <path d="M22 66 L36 58 L50 74 L64 58 L78 66" fill="none" stroke="#059669" stroke-width="2.5"/>
-      <text x="50" y="92" text-anchor="middle" fill="#475569" font-size="8">Trình tự aa</text>
+      <rect x="16" y="36" width="116" height="94" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+      <text x="74" y="56" text-anchor="middle" fill="#047857" font-size="12" font-weight="700">Bậc 1</text>
+      <path d="M28 84 L50 72 L74 96 L98 72 L120 84" fill="none" stroke="#059669" stroke-width="2.8"/>
+      <text x="74" y="118" text-anchor="middle" fill="#475569" font-size="10">Trình tự amino acid</text>
 
-      <rect x="98" y="30" width="76" height="72" rx="8" fill="#ffffff" stroke="#10b981"/>
-      <text x="136" y="46" text-anchor="middle" fill="#047857" font-size="10" font-weight="700">Bậc 2</text>
-      <path d="M106 66 Q116 50 126 66 T146 66 T166 66" fill="none" stroke="#0d9488" stroke-width="2.5"/>
-      <text x="136" y="92" text-anchor="middle" fill="#475569" font-size="8">Xoắn α / Gấp nếp β</text>
+      <rect x="144" y="36" width="116" height="94" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+      <text x="202" y="56" text-anchor="middle" fill="#047857" font-size="12" font-weight="700">Bậc 2</text>
+      <path d="M156 84 Q170 62 184 84 T212 84 T244 84" fill="none" stroke="#0d9488" stroke-width="2.8"/>
+      <text x="202" y="118" text-anchor="middle" fill="#475569" font-size="10">Xoắn α / Gấp nếp β</text>
 
-      <rect x="184" y="30" width="76" height="72" rx="8" fill="#ffffff" stroke="#10b981"/>
-      <text x="222" y="46" text-anchor="middle" fill="#047857" font-size="10" font-weight="700">Bậc 3</text>
-      <path d="M204 62 C204 48, 240 48, 240 64 C240 78, 206 80, 212 64" fill="none" stroke="#0284c7" stroke-width="2.5"/>
-      <text x="222" y="92" text-anchor="middle" fill="#475569" font-size="8">Cuộn 3D đặc thù</text>
+      <rect x="272" y="36" width="116" height="94" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+      <text x="330" y="56" text-anchor="middle" fill="#047857" font-size="12" font-weight="700">Bậc 3</text>
+      <path d="M306 80 C306 60, 354 60, 354 84 C354 102, 308 104, 316 82" fill="none" stroke="#0284c7" stroke-width="2.8"/>
+      <text x="330" y="118" text-anchor="middle" fill="#475569" font-size="10">Cuộn 3D đặc thù</text>
 
-      <rect x="270" y="30" width="78" height="72" rx="8" fill="#ffffff" stroke="#10b981"/>
-      <text x="309" y="46" text-anchor="middle" fill="#047857" font-size="10" font-weight="700">Bậc 4</text>
-      <circle cx="298" cy="63" r="10" fill="#34d399" opacity="0.8"/>
-      <circle cx="318" cy="63" r="10" fill="#10b981" opacity="0.8"/>
-      <circle cx="308" cy="73" r="9" fill="#059669" opacity="0.8"/>
-      <text x="309" y="94" text-anchor="middle" fill="#475569" font-size="8">Nhiều tiểu đơn vị</text>
+      <rect x="400" y="36" width="124" height="94" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+      <text x="462" y="56" text-anchor="middle" fill="#047857" font-size="12" font-weight="700">Bậc 4</text>
+      <circle cx="446" cy="80" r="13" fill="#34d399" opacity="0.85"/>
+      <circle cx="476" cy="80" r="13" fill="#10b981" opacity="0.85"/>
+      <circle cx="461" cy="94" r="12" fill="#059669" opacity="0.85"/>
+      <text x="462" y="120" text-anchor="middle" fill="#475569" font-size="10">Nhiều tiểu đơn vị</text>
 
-      <text x="180" y="122" text-anchor="middle" fill="#064e3b" font-size="9" font-weight="600">Cấu trúc bậc 2, 3, 4 quyết định hoạt tính sinh học của Protein</text>
+      <text x="270" y="154" text-anchor="middle" fill="#064e3b" font-size="11" font-weight="600">Cấu trúc bậc 2, 3, 4 quyết định hoạt tính sinh học của Protein</text>
     </svg>
   `,
   protein_coag: `
-    <svg viewBox="0 0 360 135" class="w-full h-32 rounded-lg bg-teal-50 border border-teal-200 p-2">
-      <text x="180" y="18" text-anchor="middle" fill="#115e59" font-size="11" font-weight="700">Sự đông tụ Protein (nhiệt độ, acid/base, ion kim loại nặng)</text>
-      <rect x="18" y="32" width="132" height="78" rx="8" fill="#ffffff" stroke="#14b8a6"/>
-      <text x="84" y="50" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="700">Dung dịch keo trong</text>
-      <circle cx="58" cy="74" r="14" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
-      <text x="58" y="77" text-anchor="middle" fill="#0f766e" font-size="8" font-weight="700">Protein</text>
-      <text x="112" y="77" text-anchor="middle" fill="#ef4444" font-size="11" font-weight="700">t° / H+</text>
+    <svg viewBox="0 0 540 175" class="w-full h-40 rounded-xl bg-teal-50 border border-teal-200 p-3">
+      <text x="270" y="22" text-anchor="middle" fill="#115e59" font-size="13" font-weight="700">Sự đông tụ Protein (nhiệt độ, acid/base, ion kim loại nặng)</text>
+      <rect x="24" y="38" width="196" height="104" rx="10" fill="#ffffff" stroke="#14b8a6" stroke-width="1.5"/>
+      <text x="122" y="60" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="700">Dung dịch keo trong</text>
+      <circle cx="82" cy="94" r="20" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+      <text x="82" y="98" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="700">Protein</text>
+      <text x="164" y="98" text-anchor="middle" fill="#ef4444" font-size="13" font-weight="700">t° / H+</text>
 
-      <path d="M156 71 L198 71" stroke="#0f766e" stroke-width="2.5"/>
-      <text x="177" y="63" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="700">→</text>
+      <line x1="228" y1="90" x2="306" y2="90" stroke="#0f766e" stroke-width="2.8"/>
+      <polygon points="306,85 312,90 306,95" fill="#0f766e"/>
 
-      <rect x="204" y="32" width="138" height="78" rx="8" fill="#ffffff" stroke="#0d9488"/>
-      <text x="273" y="50" text-anchor="middle" fill="#115e59" font-size="10" font-weight="700">Kết tủa / vón cục trắng</text>
-      <circle cx="252" cy="76" r="6" fill="#0f766e"/><circle cx="264" cy="71" r="6" fill="#14b8a6"/>
-      <circle cx="274" cy="80" r="6" fill="#0f766e"/><circle cx="286" cy="73" r="6" fill="#0d9488"/>
-      <circle cx="296" cy="81" r="6" fill="#115e59"/>
-      <text x="273" y="101" text-anchor="middle" fill="#64748b" font-size="8">Mất tính tan ban đầu</text>
+      <rect x="320" y="38" width="196" height="104" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+      <text x="418" y="60" text-anchor="middle" fill="#115e59" font-size="11.5" font-weight="700">Kết tủa / vón cục trắng</text>
+      <circle cx="386" cy="94" r="8" fill="#0f766e"/><circle cx="403" cy="88" r="8" fill="#14b8a6"/>
+      <circle cx="418" cy="99" r="8" fill="#0f766e"/><circle cx="434" cy="90" r="8" fill="#0d9488"/>
+      <circle cx="449" cy="98" r="8" fill="#115e59"/>
+      <text x="418" y="126" text-anchor="middle" fill="#64748b" font-size="10">Mất tính tan ban đầu</text>
     </svg>
   `,
   protein_hno3: `
-    <svg viewBox="0 0 360 135" class="w-full h-32 rounded-lg bg-amber-50 border border-amber-200 p-2">
-      <text x="180" y="18" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700">Phản ứng màu của Protein với HNO3 đặc → Màu vàng</text>
-      <rect x="24" y="30" width="46" height="76" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
-      <rect x="26" y="62" width="42" height="42" rx="8" fill="#fef3c7"/>
-      <text x="47" y="120" text-anchor="middle" fill="#334155" font-size="9" font-weight="600">Lòng trắng trứng</text>
+    <svg viewBox="0 0 540 175" class="w-full h-40 rounded-xl bg-amber-50 border border-amber-200 p-3">
+      <text x="270" y="22" text-anchor="middle" fill="#92400e" font-size="13" font-weight="700">Phản ứng màu của Protein với HNO3 đặc → Màu vàng</text>
+      <rect x="36" y="36" width="62" height="96" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+      <rect x="39" y="80" width="56" height="49" rx="9" fill="#fef3c7"/>
+      <text x="67" y="148" text-anchor="middle" fill="#334155" font-size="11" font-weight="600">Lòng trắng trứng</text>
 
-      <text x="108" y="68" text-anchor="middle" fill="#b45309" font-size="10" font-weight="700">+ HNO3 đặc</text>
+      <text x="158" y="86" text-anchor="middle" fill="#b45309" font-size="12" font-weight="700">+ HNO3 đặc</text>
 
-      <rect x="144" y="30" width="46" height="76" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
-      <rect x="146" y="62" width="42" height="42" rx="8" fill="#facc15"/>
-      <text x="167" y="120" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">Kết tủa vàng</text>
+      <rect x="216" y="36" width="62" height="96" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+      <rect x="219" y="80" width="56" height="49" rx="9" fill="#facc15"/>
+      <text x="247" y="148" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700">Kết tủa vàng</text>
 
-      <rect x="208" y="34" width="132" height="70" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
-      <text x="274" y="54" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">Bản chất hóa học</text>
-      <text x="274" y="70" text-anchor="middle" fill="#78350f" font-size="8">Nhóm thơm trong gốc</text>
-      <text x="274" y="83" text-anchor="middle" fill="#78350f" font-size="8">amino acid bị nitro hóa</text>
-      <text x="274" y="96" text-anchor="middle" fill="#b45309" font-size="8" font-weight="600">+ đông tụ do nhiệt/acid</text>
+      <rect x="312" y="40" width="204" height="92" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="414" y="64" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="700">Bản chất hóa học</text>
+      <text x="414" y="84" text-anchor="middle" fill="#78350f" font-size="10.5">Nhóm thơm trong gốc</text>
+      <text x="414" y="102" text-anchor="middle" fill="#78350f" font-size="10.5">amino acid bị nitro hóa</text>
+      <text x="414" y="120" text-anchor="middle" fill="#b45309" font-size="10" font-weight="600">+ đông tụ do nhiệt / acid</text>
     </svg>
   `,
   enzyme_mech: `
-    <svg viewBox="0 0 360 135" class="w-full h-32 rounded-lg bg-orange-50 border border-orange-200 p-2">
-      <text x="180" y="18" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="700">Cơ chế xúc tác của Enzyme (Tính đặc hiệu cao)</text>
+    <svg viewBox="0 0 540 175" class="w-full h-40 rounded-xl bg-orange-50 border border-orange-200 p-3">
+      <text x="270" y="22" text-anchor="middle" fill="#9a3412" font-size="13" font-weight="700">Cơ chế xúc tác của Enzyme (Tính đặc hiệu cao)</text>
 
-      <path d="M24 44 L88 44 L88 58 L74 70 L88 82 L88 96 L24 96 Z" fill="#f59e0b" opacity="0.85"/>
-      <text x="52" y="73" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">Enzyme</text>
+      <path d="M28 52 L118 52 L118 72 L98 88 L118 104 L118 124 L28 124 Z" fill="#f59e0b" opacity="0.9"/>
+      <text x="68" y="92" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Enzyme</text>
 
-      <path d="M104 58 L118 70 L104 82 Z" fill="#ea580c"/>
-      <text x="111" y="45" text-anchor="middle" fill="#9a3412" font-size="8" font-weight="700">Cơ chất</text>
+      <polygon points="142,74 162,88 142,102" fill="#ea580c"/>
+      <text x="152" y="58" text-anchor="middle" fill="#9a3412" font-size="10" font-weight="700">Cơ chất</text>
 
-      <rect x="136" y="40" width="92" height="60" rx="8" fill="#ffffff" stroke="#f97316" stroke-width="1.5"/>
-      <text x="182" y="64" text-anchor="middle" fill="#9a3412" font-size="9" font-weight="700">Phức hợp</text>
-      <text x="182" y="78" text-anchor="middle" fill="#ea580c" font-size="9" font-weight="700">Enzyme – Cơ chất</text>
+      <rect x="190" y="48" width="144" height="80" rx="10" fill="#ffffff" stroke="#f97316" stroke-width="1.8"/>
+      <text x="262" y="82" text-anchor="middle" fill="#9a3412" font-size="11.5" font-weight="700">Phức hợp</text>
+      <text x="262" y="102" text-anchor="middle" fill="#ea580c" font-size="12" font-weight="700">Enzyme – Cơ chất</text>
 
-      <path d="M236 70 L256 70" stroke="#ea580c" stroke-width="2"/>
+      <line x1="342" y1="88" x2="378" y2="88" stroke="#ea580c" stroke-width="2.5"/>
+      <polygon points="378,83 384,88 378,93" fill="#ea580c"/>
 
-      <rect x="262" y="40" width="80" height="60" rx="8" fill="#ea580c"/>
-      <text x="302" y="65" text-anchor="middle" fill="#fef3c7" font-size="9" font-weight="700">Sản phẩm</text>
-      <text x="302" y="81" text-anchor="middle" fill="#ffffff" font-size="8">Enzyme giữ nguyên</text>
+      <rect x="392" y="48" width="124" height="80" rx="10" fill="#ea580c"/>
+      <text x="454" y="82" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">Sản phẩm</text>
+      <text x="454" y="102" text-anchor="middle" fill="#ffffff" font-size="10.5">Enzyme giữ nguyên</text>
 
-      <text x="180" y="121" text-anchor="middle" fill="#7c2d12" font-size="9">Tốc độ phản ứng tăng nhanh gấp hàng triệu lần điều kiện thường</text>
+      <text x="270" y="154" text-anchor="middle" fill="#7c2d12" font-size="11" font-weight="600">Tốc độ phản ứng tăng nhanh gấp hàng triệu lần điều kiện thường</text>
     </svg>
   `,
   enzyme_factors: `
-    <svg viewBox="0 0 360 135" class="w-full h-32 rounded-lg bg-amber-50 border border-amber-200 p-2">
-      <text x="180" y="18" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700">Ảnh hưởng của Nhiệt độ &amp; pH đến hoạt tính Enzyme</text>
+    <svg viewBox="0 0 540 175" class="w-full h-40 rounded-xl bg-amber-50 border border-amber-200 p-3">
+      <text x="270" y="22" text-anchor="middle" fill="#92400e" font-size="13" font-weight="700">Ảnh hưởng của Nhiệt độ &amp; pH đến hoạt tính Enzyme</text>
 
-      <!-- Axis -->
-      <line x1="45" y1="104" x2="225" y2="104" stroke="#475569" stroke-width="1.5"/>
-      <line x1="45" y1="104" x2="45" y2="30" stroke="#475569" stroke-width="1.5"/>
+      <line x1="68" y1="134" x2="332" y2="134" stroke="#475569" stroke-width="1.8"/>
+      <line x1="68" y1="134" x2="68" y2="38" stroke="#475569" stroke-width="1.8"/>
 
-      <!-- Bell curve -->
-      <path d="M52 102 C85 100, 110 38, 135 38 C160 38, 185 100, 218 102" fill="none" stroke="#ea580c" stroke-width="2.5"/>
-      <line x1="135" y1="38" x2="135" y2="104" stroke="#f59e0b" stroke-dasharray="3,2"/>
-      <text x="135" y="32" text-anchor="middle" fill="#b45309" font-size="8" font-weight="700">Tối ưu (~37°C)</text>
-      <text x="135" y="116" text-anchor="middle" fill="#334155" font-size="8">Nhiệt độ / pH</text>
-      <text x="24" y="68" text-anchor="middle" fill="#334155" font-size="8" transform="rotate(-90 24 68)">Hoạt tính</text>
+      <path d="M78 131 C128 128, 162 46, 200 46 C238 46, 272 128, 322 131" fill="none" stroke="#ea580c" stroke-width="3"/>
+      <line x1="200" y1="46" x2="200" y2="134" stroke="#f59e0b" stroke-dasharray="4,3"/>
+      <text x="200" y="40" text-anchor="middle" fill="#b45309" font-size="10" font-weight="700">Tối ưu (~37°C)</text>
+      <text x="200" y="150" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="600">Nhiệt độ / pH</text>
+      <text x="34" y="88" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="600" transform="rotate(-90 34 88)">Hoạt tính</text>
 
-      <rect x="236" y="34" width="112" height="72" rx="8" fill="#ffffff" stroke="#fbbf24"/>
-      <text x="292" y="52" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">Lưu ý quan trọng</text>
-      <text x="292" y="68" text-anchor="middle" fill="#475569" font-size="8">t° quá cao (&gt;50-60°C)</text>
-      <text x="292" y="80" text-anchor="middle" fill="#dc2626" font-size="8" font-weight="600">→ Biến tính Enzyme</text>
-      <text x="292" y="95" text-anchor="middle" fill="#475569" font-size="8">Mất hoạt tính xúc tác</text>
+      <rect x="352" y="42" width="168" height="96" rx="10" fill="#ffffff" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="436" y="66" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="700">Lưu ý quan trọng</text>
+      <text x="436" y="86" text-anchor="middle" fill="#475569" font-size="10.5">t° quá cao (&gt;50-60°C)</text>
+      <text x="436" y="104" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="700">→ Biến tính Enzyme</text>
+      <text x="436" y="122" text-anchor="middle" fill="#475569" font-size="10">Mất hoạt tính xúc tác</text>
     </svg>
   `
 };
@@ -679,14 +698,14 @@ const TREE_DATA = {
 
 // ================= STATE =================
 const state = {
+  view: 'tree', // 'tree' | 'branch'
+  currentBranchId: null,
   orientation: 'horizontal', // 'horizontal' | 'vertical'
   collapsed: new Set(),
-  selectedId: 'root',
   searchQuery: '',
   scale: 1,
-  panX: 60,
-  panY: 80,
-  activeVideoId: null
+  panX: 48,
+  panY: 56
 };
 
 const BRANCH_STYLES = {
@@ -717,32 +736,20 @@ const BRANCH_STYLES = {
 };
 
 // ================= HELPERS =================
-function flattenNodes(node, parent = null, depth = 0, list = []) {
-  list.push({ node, parent, depth });
-  if (!state.collapsed.has(node.id) && node.children) {
-    node.children.forEach(ch => flattenNodes(ch, node, depth + 1, list));
-  }
-  return list;
-}
-
-function findNodeById(id, current = TREE_DATA) {
-  if (current.id === id) return current;
+function findNodeWithPath(targetId, current = TREE_DATA, path = []) {
+  const nextPath = [...path, current];
+  if (current.id === targetId) return { node: current, path: nextPath };
   for (const ch of (current.children || [])) {
-    const found = findNodeById(id, ch);
-    if (found) return found;
+    const res = findNodeWithPath(targetId, ch, nextPath);
+    if (res) return res;
   }
   return null;
 }
 
-function expandPathToNode(targetId, current = TREE_DATA, path = []) {
-  if (current.id === targetId) {
-    path.forEach(n => state.collapsed.delete(n.id));
-    return true;
-  }
-  for (const ch of (current.children || [])) {
-    if (expandPathToNode(targetId, ch, [...path, current])) return true;
-  }
-  return false;
+function getAllNavigableIds(node = TREE_DATA, list = []) {
+  list.push(node.id);
+  (node.children || []).forEach(ch => getAllNavigableIds(ch, list));
+  return list;
 }
 
 function formatChemText(str) {
@@ -753,10 +760,245 @@ function formatChemText(str) {
     .replace(/\$/g, '');
 }
 
-// ================= LAYOUT CALCULATION =================
+// ================= NAVIGATION (CHUYỂN SANG TRANG MỚI CHO TỪNG NHÁNH) =================
+function navigateToBranchPage(branchId, pushHash = true) {
+  const found = findNodeWithPath(branchId);
+  if (!found) return;
+  state.view = 'branch';
+  state.currentBranchId = branchId;
+  if (pushHash) {
+    window.location.hash = `#nhanh/${encodeURIComponent(branchId)}`;
+  }
+  document.getElementById('treeView').classList.add('hidden');
+  document.getElementById('branchPageView').classList.remove('hidden');
+  document.getElementById('branchPageView').classList.add('flex');
+  renderBranchPage(found.node, found.path);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function navigateToTree(pushHash = true) {
+  state.view = 'tree';
+  state.currentBranchId = null;
+  if (pushHash) {
+    window.location.hash = '';
+  }
+  document.getElementById('branchPageView').classList.add('hidden');
+  document.getElementById('branchPageView').classList.remove('flex');
+  document.getElementById('treeView').classList.remove('hidden');
+  renderTree();
+}
+
+function stepBranch(delta) {
+  const allIds = getAllNavigableIds();
+  const idx = allIds.indexOf(state.currentBranchId);
+  if (idx === -1) return;
+  const nextIdx = (idx + delta + allIds.length) % allIds.length;
+  navigateToBranchPage(allIds[nextIdx]);
+}
+
+window.addEventListener('hashchange', () => {
+  const h = window.location.hash || '';
+  if (h.startsWith('#nhanh/')) {
+    const id = decodeURIComponent(h.replace('#nhanh/', ''));
+    if (findNodeWithPath(id)) {
+      navigateToBranchPage(id, false);
+      return;
+    }
+  }
+  if (state.view !== 'tree') {
+    navigateToTree(false);
+  }
+});
+
+// ================= RENDER DEDICATED BRANCH PAGE =================
+function renderBranchPage(node, path) {
+  const style = BRANCH_STYLES[node.branch] || BRANCH_STYLES.root;
+
+  // Breadcrumb
+  const bc = document.getElementById('breadcrumbBar');
+  bc.innerHTML = path.map((p, idx) => {
+    const isLast = idx === path.length - 1;
+    return isLast
+      ? `<span class="font-bold text-slate-900 truncate">${p.title}</span>`
+      : `<button onclick="navigateToBranchPage('${p.id}')" class="hover:text-indigo-600 font-medium cursor-pointer truncate">${p.title}</button><span>/</span>`;
+  }).join('');
+
+  // Collect videos for this node (or direct children if root/section)
+  let videos = (node.videoIds || [])
+    .map(vid => EXPERIMENT_VIDEOS.find(v => v.id === vid))
+    .filter(Boolean);
+
+  if (videos.length === 0 && node.children && node.children.length > 0) {
+    const childVidIds = [];
+    function collectChildVideos(n) {
+      (n.videoIds || []).forEach(id => {
+        if (!childVidIds.includes(id)) childVidIds.push(id);
+      });
+      (n.children || []).forEach(collectChildVideos);
+    }
+    collectChildVideos(node);
+    videos = childVidIds.map(vid => EXPERIMENT_VIDEOS.find(v => v.id === vid)).filter(Boolean);
+  }
+
+  const subBranchesHtml = (node.children && node.children.length > 0)
+    ? `
+      <section class="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 shadow-2xs space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Các nhánh trực thuộc (${node.children.length})</h3>
+            <p class="text-xs text-slate-500">Bấm vào từng nhánh để chuyển sang trang chi tiết riêng của nhánh đó</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${node.children.map(ch => {
+            const cStyle = BRANCH_STYLES[ch.branch] || BRANCH_STYLES.root;
+            const cHasVid = ch.videoIds && ch.videoIds.length > 0;
+            return `
+              <div
+                onclick="navigateToBranchPage('${ch.id}')"
+                class="group rounded-xl border-2 ${cStyle.border} bg-white hover:shadow-md transition overflow-hidden cursor-pointer flex flex-col justify-between"
+              >
+                <div>
+                  <div class="${cStyle.headerBg} px-3.5 py-2 flex items-center justify-between">
+                    <span class="text-[10px] font-bold uppercase tracking-wider">${ch.badge}</span>
+                    ${cHasVid ? `<span class="bg-white/25 text-[10px] font-bold px-2 py-0.5 rounded-full">🎬 ${ch.videoIds.length} Video TN</span>` : ''}
+                  </div>
+                  <div class="p-4 space-y-2">
+                    <h4 class="font-bold text-sm text-slate-900 group-hover:text-indigo-700 transition">${ch.title}</h4>
+                    <p class="text-xs text-slate-500">${ch.subtitle}</p>
+                    <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">${formatChemText(ch.summary)}</p>
+                  </div>
+                </div>
+                <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-100 text-xs font-bold text-indigo-600 flex items-center justify-between">
+                  <span>Mở trang nhánh</span>
+                  <span>→</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </section>
+    `
+    : '';
+
+  const videosSectionHtml = videos.length > 0
+    ? `
+      <section class="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 shadow-2xs space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <span>🎬</span>
+              <span>Video Thí Nghiệm Liên Quan (${videos.length})</span>
+            </h3>
+            <p class="text-xs text-slate-500">Video thí nghiệm thực tế phục vụ trực tiếp cho nhánh kiến thức này</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          ${videos.map(v => `
+            <div class="rounded-xl border border-rose-200 bg-rose-50/30 overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="aspect-video w-full bg-slate-900">
+                  <iframe
+                    class="w-full h-full"
+                    src="https://www.youtube.com/embed/${v.youtubeId}"
+                    title="${v.title}"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+                <div class="p-4 space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px] text-slate-500 font-medium">
+                    <span>${v.channel}</span>
+                    <span class="mono bg-white border border-slate-200 px-2 py-0.5 rounded">${v.duration}</span>
+                  </div>
+                  <h4 class="text-sm font-bold text-slate-900">${v.title}</h4>
+                  <p class="text-xs text-slate-600 leading-relaxed">${v.summary}</p>
+                </div>
+              </div>
+              <div class="px-4 py-2.5 bg-white border-t border-rose-100 flex items-center justify-between">
+                <button
+                  onclick="navigateToBranchPage('${v.nodeId}')"
+                  class="text-xs font-bold text-indigo-600 hover:underline cursor-pointer"
+                >Trang nhánh thí nghiệm →</button>
+                <a
+                  href="${v.url}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-semibold text-rose-700 hover:underline"
+                >Xem trên YouTube ↗</a>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+    `
+    : '';
+
+  document.getElementById('branchPageContent').innerHTML = `
+    <!-- Hero Header -->
+    <section class="bg-white rounded-2xl border-2 ${style.border} overflow-hidden shadow-2xs">
+      <div class="${style.headerBg} px-6 py-3 flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider">${node.badge} • Trang chuyên biệt</span>
+        <span class="text-xs font-medium opacity-90">Chương 3 — Hóa học 12 (KNTT)</span>
+      </div>
+      <div class="p-6 md:p-8 space-y-4">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">${node.title}</h2>
+          <p class="text-sm text-slate-500 mt-1">${node.subtitle}</p>
+        </div>
+        <p class="text-sm md:text-base text-slate-700 leading-relaxed bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+          ${formatChemText(node.summary)}
+        </p>
+      </div>
+    </section>
+
+    <!-- Illustration + Formulas Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 md:p-6 shadow-2xs space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Hình ảnh minh họa trực quan</div>
+        ${ILLUSTRATIONS[node.illustration] || ''}
+      </section>
+
+      <section class="lg:col-span-5 bg-slate-900 text-slate-100 rounded-2xl border border-slate-800 p-5 md:p-6 shadow-2xs flex flex-col justify-between space-y-4">
+        <div class="space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-300">Công thức &amp; Sơ đồ phản ứng</div>
+          <ul class="space-y-2.5">
+            ${(node.formulas || []).map(f => `
+              <li class="mono text-xs md:text-sm bg-white/10 border border-white/10 rounded-xl px-3.5 py-2.5 text-emerald-300 leading-relaxed">
+                ${formatChemText(f)}
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+        <div class="text-[11px] text-slate-400 pt-2 border-t border-white/10">
+          Áp dụng chuẩn kiến thức Hóa học 12 — Kết nối tri thức với cuộc sống.
+        </div>
+      </section>
+    </div>
+
+    <!-- Key Points -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 shadow-2xs space-y-3">
+      <h3 class="text-base font-extrabold text-slate-900">Nội dung trọng tâm cần nắm</h3>
+      <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+        ${(node.keyPoints || []).map(kp => `
+          <li class="flex items-start gap-2.5 bg-slate-50/70 rounded-xl p-3 border border-slate-100">
+            <span class="w-2 h-2 rounded-full bg-indigo-600 mt-2 shrink-0"></span>
+            <span>${formatChemText(kp)}</span>
+          </li>
+        `).join('')}
+      </ul>
+    </section>
+
+    ${videosSectionHtml}
+    ${subBranchesHtml}
+  `;
+}
+
+// ================= LAYOUT & RENDER TREE =================
 function computeLayout() {
-  const NODE_W = 248;
-  const NODE_H = 148;
+  const NODE_W = 252;
+  const NODE_H = 152;
   const GAP_X = state.orientation === 'horizontal' ? 115 : 44;
   const GAP_Y = state.orientation === 'horizontal' ? 36 : 110;
 
@@ -789,10 +1031,9 @@ function computeLayout() {
     if (state.orientation === 'horizontal') {
       const minY = Math.min(...childRects.map(r => r.y));
       const maxY = Math.max(...childRects.map(r => r.y + r.h));
-      const centerY = (minY + maxY) / 2 - NODE_H / 2;
       const rect = {
         x: depth * (NODE_W + GAP_X),
-        y: centerY,
+        y: (minY + maxY) / 2 - NODE_H / 2,
         w: NODE_W,
         h: NODE_H
       };
@@ -801,9 +1042,8 @@ function computeLayout() {
     } else {
       const minX = Math.min(...childRects.map(r => r.x));
       const maxX = Math.max(...childRects.map(r => r.x + r.w));
-      const centerX = (minX + maxX) / 2 - NODE_W / 2;
       const rect = {
-        x: centerX,
+        x: (minX + maxX) / 2 - NODE_W / 2,
         y: depth * (NODE_H + GAP_Y),
         w: NODE_W,
         h: NODE_H
@@ -839,7 +1079,6 @@ function computeLayout() {
   };
 }
 
-// ================= RENDER TREE =================
 function renderTree() {
   const { positions, width, height } = computeLayout();
   const world = document.getElementById('canvasWorld');
@@ -885,9 +1124,9 @@ function renderTree() {
       path.setAttribute('d', d);
       path.setAttribute('fill', 'none');
       path.setAttribute('stroke', style.stroke);
-      path.setAttribute('stroke-width', '2.4');
+      path.setAttribute('stroke-width', '2.5');
       path.setAttribute('stroke-linecap', 'round');
-      path.setAttribute('opacity', '0.75');
+      path.setAttribute('opacity', '0.78');
       svg.appendChild(path);
 
       drawEdges(ch);
@@ -897,11 +1136,12 @@ function renderTree() {
   drawEdges(TREE_DATA);
 
   positions.forEach((rect, id) => {
-    const node = findNodeById(id);
+    const found = findNodeWithPath(id);
+    if (!found) return;
+    const node = found.node;
     const style = BRANCH_STYLES[node.branch] || BRANCH_STYLES.root;
     const hasChildren = node.children && node.children.length > 0;
     const isCollapsed = state.collapsed.has(node.id);
-    const isSelected = state.selectedId === node.id;
     const hasVideo = node.videoIds && node.videoIds.length > 0;
 
     const matchesSearch = q.length > 0 && (
@@ -917,17 +1157,17 @@ function renderTree() {
     card.style.height = `${rect.h}px`;
 
     card.className = `node-card absolute bg-white rounded-xl border-2 ${style.border} flex flex-col justify-between overflow-hidden cursor-pointer ${
-      isSelected ? 'node-selected' : ''
-    } ${matchesSearch ? 'node-highlight' : ''}`;
+      matchesSearch ? 'ring-4 ring-amber-400/70' : ''
+    }`;
 
     card.onclick = (e) => {
       e.stopPropagation();
-      selectNode(node.id);
+      navigateToBranchPage(node.id);
     };
 
     const thumbHtml = ILLUSTRATIONS[node.illustration]
       ? `<div class="h-14 w-full overflow-hidden rounded-md border border-slate-100 bg-slate-50 pointer-events-none shrink-0">
-          ${ILLUSTRATIONS[node.illustration].replace('h-32', 'h-full')}
+          ${ILLUSTRATIONS[node.illustration].replace('h-40', 'h-full')}
          </div>`
       : '';
 
@@ -935,11 +1175,11 @@ function renderTree() {
       <div class="${style.headerBg} px-3 py-1.5 flex items-center justify-between gap-1.5">
         <span class="text-[10px] font-bold uppercase tracking-wider truncate">${node.badge}</span>
         <div class="flex items-center gap-1 shrink-0">
-          ${hasVideo ? `<span class="bg-white/25 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">🎬 ${node.videoIds.length} Video</span>` : ''}
+          ${hasVideo ? `<span class="bg-white/25 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">🎬 ${node.videoIds.length}</span>` : ''}
           ${hasChildren ? `
             <button
               onclick="toggleCollapse(event, '${node.id}')"
-              class="w-5 h-5 rounded-full bg-white/90 text-slate-800 hover:bg-white font-bold text-xs flex items-center justify-center shadow-2xs cursor-pointer"
+              class="w-5 h-5 rounded-full bg-white/95 text-slate-800 hover:bg-white font-bold text-xs flex items-center justify-center shadow-2xs cursor-pointer"
               title="${isCollapsed ? 'Mở nhánh' : 'Thu gọn nhánh'}"
             >${isCollapsed ? '+' : '−'}</button>
           ` : ''}
@@ -983,159 +1223,6 @@ function expandAll(expand) {
   renderTree();
 }
 
-function selectNode(id, preferredVideoId = null) {
-  state.selectedId = id;
-  const node = findNodeById(id);
-  if (node && node.videoIds && node.videoIds.length > 0) {
-    state.activeVideoId = preferredVideoId && node.videoIds.includes(preferredVideoId)
-      ? preferredVideoId
-      : node.videoIds[0];
-  } else {
-    state.activeVideoId = null;
-  }
-  renderTree();
-  renderInspector();
-}
-
-// ================= INSPECTOR PANEL =================
-function renderInspector() {
-  const node = findNodeById(state.selectedId) || TREE_DATA;
-  const style = BRANCH_STYLES[node.branch] || BRANCH_STYLES.root;
-  const container = document.getElementById('inspectorContent');
-
-  const nodeVideos = (node.videoIds || [])
-    .map(vid => EXPERIMENT_VIDEOS.find(v => v.id === vid))
-    .filter(Boolean);
-
-  const activeVideo = nodeVideos.find(v => v.id === state.activeVideoId) || nodeVideos[0] || null;
-
-  let videoSectionHtml = '';
-  if (nodeVideos.length > 0 && activeVideo) {
-    const tabsHtml = nodeVideos.length > 1
-      ? `<div class="flex flex-wrap gap-1.5 mb-2.5">
-          ${nodeVideos.map(v => `
-            <button
-              onclick="switchInspectorVideo('${node.id}', '${v.id}')"
-              class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer ${
-                v.id === activeVideo.id
-                  ? 'bg-rose-600 text-white border-rose-600'
-                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-              }"
-            >▶ ${v.duration} — ${v.channel}</button>
-          `).join('')}
-         </div>`
-      : '';
-
-    videoSectionHtml = `
-      <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-3.5 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold text-rose-800 flex items-center gap-1.5">
-            <span>🎬</span>
-            <span>Video Thí Nghiệm Thực Tế</span>
-          </span>
-          <a
-            href="${activeVideo.url}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-[11px] font-semibold text-rose-700 hover:underline"
-          >Mở trên YouTube ↗</a>
-        </div>
-
-        ${tabsHtml}
-
-        <div class="aspect-video w-full rounded-lg overflow-hidden bg-slate-900 shadow-xs">
-          <iframe
-            class="w-full h-full"
-            src="https://www.youtube.com/embed/${activeVideo.youtubeId}"
-            title="${activeVideo.title}"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
-        </div>
-
-        <div class="text-xs font-bold text-slate-900">${activeVideo.title}</div>
-        <p class="text-xs text-slate-600 leading-relaxed">${activeVideo.summary}</p>
-      </div>
-    `;
-  }
-
-  const illustrationHtml = ILLUSTRATIONS[node.illustration]
-    ? `<div class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1.5">
-        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Hình ảnh minh họa trực quan</div>
-        ${ILLUSTRATIONS[node.illustration]}
-       </div>`
-    : '';
-
-  const formulasHtml = (node.formulas && node.formulas.length > 0)
-    ? `<div class="rounded-xl border border-slate-200 bg-slate-900 text-slate-100 p-3.5 space-y-2">
-        <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">Công thức &amp; Sơ đồ phản ứng</div>
-        <ul class="space-y-1.5">
-          ${node.formulas.map(f => `<li class="mono text-xs bg-white/10 rounded-lg px-2.5 py-1.5 text-emerald-300">${formatChemText(f)}</li>`).join('')}
-        </ul>
-       </div>`
-    : '';
-
-  const keyPointsHtml = `
-    <div class="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2">
-      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Nội dung trọng tâm</div>
-      <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
-        ${(node.keyPoints || []).map(kp => `
-          <li class="flex items-start gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 shrink-0"></span>
-            <span>${formatChemText(kp)}</span>
-          </li>
-        `).join('')}
-      </ul>
-    </div>
-  `;
-
-  const childrenNavHtml = (node.children && node.children.length > 0)
-    ? `<div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2">
-        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Các nhánh con (${node.children.length})</div>
-        <div class="flex flex-wrap gap-1.5">
-          ${node.children.map(ch => `
-            <button
-              onclick="selectNode('${ch.id}')"
-              class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-xs font-semibold text-slate-800 transition cursor-pointer"
-            >${ch.title} →</button>
-          `).join('')}
-        </div>
-       </div>`
-    : '';
-
-  container.innerHTML = `
-    <div class="border-b border-slate-200 pb-3.5">
-      <div class="flex items-center justify-between gap-2 mb-1.5">
-        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${style.pill}">${node.badge}</span>
-        ${node.id !== 'root' ? `
-          <button onclick="selectNode('root')" class="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer">
-            ← Về gốc Chương 3
-          </button>
-        ` : ''}
-      </div>
-      <h2 class="text-lg font-extrabold text-slate-900">${node.title}</h2>
-      <p class="text-xs text-slate-500 mt-0.5">${node.subtitle}</p>
-    </div>
-
-    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-indigo-50/50 border border-indigo-100 rounded-xl p-3.5">
-      ${formatChemText(node.summary)}
-    </p>
-
-    ${illustrationHtml}
-    ${videoSectionHtml}
-    ${formulasHtml}
-    ${keyPointsHtml}
-    ${childrenNavHtml}
-  `;
-}
-
-function switchInspectorVideo(nodeId, videoId) {
-  state.selectedId = nodeId;
-  state.activeVideoId = videoId;
-  renderInspector();
-}
-
 // ================= VIDEO LIBRARY MODAL =================
 function openVideoLibrary() {
   const modal = document.getElementById('videoModal');
@@ -1165,9 +1252,9 @@ function openVideoLibrary() {
       </div>
       <div class="px-3.5 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
         <button
-          onclick="focusNodeFromVideo('${v.nodeId}', '${v.id}')"
+          onclick="closeVideoLibrary(); navigateToBranchPage('${v.nodeId}');"
           class="text-xs font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer"
-        >Xem trên cây ↗</button>
+        >Mở trang nhánh →</button>
         <a
           href="${v.url}"
           target="_blank"
@@ -1188,14 +1275,7 @@ function closeVideoLibrary() {
   modal.classList.remove('flex');
 }
 
-function focusNodeFromVideo(nodeId, videoId) {
-  closeVideoLibrary();
-  expandPathToNode(nodeId);
-  selectNode(nodeId, videoId);
-  centerOnNode(nodeId);
-}
-
-// ================= VIEWPORT PAN, ZOOM & ORIENTATION =================
+// ================= VIEWPORT CONTROLS =================
 function toggleOrientation() {
   state.orientation = state.orientation === 'horizontal' ? 'vertical' : 'horizontal';
   document.getElementById('layoutLabel').textContent =
@@ -1212,19 +1292,9 @@ function zoomBy(delta) {
 
 function resetView() {
   state.scale = 1;
-  state.panX = 40;
-  state.panY = 40;
+  state.panX = 48;
+  state.panY = 56;
   document.getElementById('zoomDisplay').textContent = '100%';
-  renderTree();
-}
-
-function centerOnNode(nodeId) {
-  const { positions } = computeLayout();
-  const rect = positions.get(nodeId);
-  const viewport = document.getElementById('canvasViewport');
-  if (!rect || !viewport) return;
-  state.panX = viewport.clientWidth / 2 - (rect.x + rect.w / 2) * state.scale;
-  state.panY = viewport.clientHeight / 2 - (rect.y + rect.h / 2) * state.scale;
   renderTree();
 }
 
@@ -1266,7 +1336,13 @@ function centerOnNode(nodeId) {
 
 // ================= INIT =================
 renderTree();
-renderInspector();
+const initialHash = window.location.hash || '';
+if (initialHash.startsWith('#nhanh/')) {
+  const targetId = decodeURIComponent(initialHash.replace('#nhanh/', ''));
+  if (findNodeWithPath(targetId)) {
+    navigateToBranchPage(targetId, false);
+  }
+}
 </script>
 </body>
 </html>
